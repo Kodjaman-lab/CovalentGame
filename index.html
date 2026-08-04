@@ -132,8 +132,6 @@ asyncio.run( custom_site() )
 //
 //
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
     {%- if cookiecutter.comment != "" -%}
 {{cookiecutter.comment}}
     {% endif %}
@@ -192,24 +190,6 @@ function show_infobox() {
     <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
 
     <style>
-
-	html, body {
-        	margin: 0;
-        	padding: 0;
-        	width: 100%;
-       	 	height: 100%;
-        	overflow: hidden;
-        	background-color: #000000;
-        	display: flex;
-        	justify-content: center;
-        	align-items: center;
-    		}
-    	#canvas {
-        	width: 100% !important;
-        	height: 100% !important;
-        	object-fit: contain !important;
-    		}
-
         #status {
             display: inline-block;
             vertical-align: top;
@@ -454,31 +434,20 @@ frameborder="1"
 
     </script>
 <script>
-    // ฟังก์ชันบังคับขยายหน้าจอเต็มเป๊ะตลอดเวลา
-    function fitCanvasToWindow() {
-        const canvas = document.getElementById('canvas');
-        if (canvas) {
-            canvas.style.position = 'fixed';
-            canvas.style.top = '0';
-            canvas.style.left = '0';
-            canvas.style.width = '100vw';
-            canvas.style.height = '100vh';
-            canvas.style.objectFit = 'contain';
-            canvas.style.margin = '0';
-            canvas.style.padding = '0';
-            canvas.style.zIndex = '99999';
+    function forceFullscreen() {
+        var c = document.getElementById('canvas');
+        if (c) {
+            c.style.setProperty('width', '100vw', 'important');
+            c.style.setProperty('height', '100vh', 'important');
+            c.style.setProperty('position', 'fixed', 'important');
+            c.style.setProperty('top', '0', 'important');
+            c.style.setProperty('left', '0', 'important');
+            c.style.setProperty('object-fit', 'contain', 'important');
         }
-        document.body.style.margin = '0';
-        document.body.style.padding = '0';
-        document.body.style.overflow = 'hidden';
-        document.body.style.backgroundColor = '#000000';
     }
-
-    // เรียกรันทันทีและล๊อคการทำงานไว้เรื่อยๆ
-    setInterval(fitCanvasToWindow, 500);
-    window.addEventListener('resize', fitCanvasToWindow);
-    window.addEventListener('orientationchange', fitCanvasToWindow);
-    document.addEventListener('DOMContentLoaded', fitCanvasToWindow);
+    setInterval(forceFullscreen, 200);
 </script>
+
 </body>
+
 </html>
