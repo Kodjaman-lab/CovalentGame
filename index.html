@@ -434,20 +434,31 @@ frameborder="1"
 
     </script>
 <script>
-    function forceFullscreen() {
-        var c = document.getElementById('canvas');
-        if (c) {
-            c.style.setProperty('width', '100vw', 'important');
-            c.style.setProperty('height', '100vh', 'important');
-            c.style.setProperty('position', 'fixed', 'important');
-            c.style.setProperty('top', '0', 'important');
-            c.style.setProperty('left', '0', 'important');
-            c.style.setProperty('object-fit', 'contain', 'important');
+    function fixMobileScreen() {
+        var canvas = document.getElementById('canvas');
+        if (canvas) {
+            canvas.style.position = 'fixed';
+            canvas.style.top = '50%';
+            canvas.style.left = '50%';
+            canvas.style.transform = 'translate(-50%, -50%)';
+            canvas.style.width = '100vw';
+            canvas.style.height = '100vh';
+            canvas.style.maxWidth = '100%';
+            canvas.style.maxHeight = '100%';
+            canvas.style.objectFit = 'contain';
+            canvas.style.margin = '0';
+            canvas.style.padding = '0';
         }
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.backgroundColor = '#000000';
+        document.body.style.overflow = 'hidden';
     }
-    setInterval(forceFullscreen, 200);
-</script>
 
+    setInterval(fixMobileScreen, 200);
+    window.addEventListener('resize', fixMobileScreen);
+    document.addEventListener('DOMContentLoaded', fixMobileScreen);
+</script>
 </body>
 
 </html>
