@@ -132,7 +132,7 @@ asyncio.run( custom_site() )
 //
 //
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
     {%- if cookiecutter.comment != "" -%}
 {{cookiecutter.comment}}
@@ -453,6 +453,32 @@ frameborder="1"
     }
 
     </script>
+<script>
+    // ฟังก์ชันบังคับขยายหน้าจอเต็มเป๊ะตลอดเวลา
+    function fitCanvasToWindow() {
+        const canvas = document.getElementById('canvas');
+        if (canvas) {
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100vw';
+            canvas.style.height = '100vh';
+            canvas.style.objectFit = 'contain';
+            canvas.style.margin = '0';
+            canvas.style.padding = '0';
+            canvas.style.zIndex = '99999';
+        }
+        document.body.style.margin = '0';
+        document.body.style.padding = '0';
+        document.body.style.overflow = 'hidden';
+        document.body.style.backgroundColor = '#000000';
+    }
 
+    // เรียกรันทันทีและล๊อคการทำงานไว้เรื่อยๆ
+    setInterval(fitCanvasToWindow, 500);
+    window.addEventListener('resize', fitCanvasToWindow);
+    window.addEventListener('orientationchange', fitCanvasToWindow);
+    document.addEventListener('DOMContentLoaded', fitCanvasToWindow);
+</script>
 </body>
 </html>
