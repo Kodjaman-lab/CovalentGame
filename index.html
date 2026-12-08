@@ -1,7 +1,5 @@
 <html lang="en-us"><script src="https://pygame-web.github.io/cdn/0.9.3/pythons.js" type=module id="site" data-python="python3.12" data-LINES=42 data-COLUMNS=132 data-os="vtx,snd,gui" async defer>#<!--
 
-
-
 print("""
 Loading covalent.game from covalent.game.apk
     Pygbag Version : 0.9.3
@@ -436,13 +434,14 @@ frameborder="1"
 
     </script>
 
-
 <style>
   html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: hidden;
     background-color: #212529;
   }
@@ -450,6 +449,7 @@ frameborder="1"
     display: block;
     width: 100vw !important;
     height: 100vh !important;
+    height: 100dvh !important;
     object-fit: contain;
   }
 </style>
